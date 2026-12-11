@@ -1,6 +1,9 @@
 from character import Hero, Enemy
  
-hero = Hero("assasin", 80, 35)
+hero = Hero("Assasin", 80, 35)
+hero2 = Hero("Knight", 100, 20)
+hero3 = Hero("Potion-maker", 65, 40)
+
 enemy = Enemy("MagicFrog", 60, 10)
  
 print("=== DUNGEON CODE ===")
