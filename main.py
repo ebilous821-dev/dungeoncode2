@@ -1,32 +1,28 @@
-from character import create_hero
-hero_stats = {
-    "hp": 70,
-    "attack": 40,
-    "defense": 10,
-    "level": 2
-}
-
-hero2_stats = {
-    "hp": 60,
-    "attack": 30,
-    "defense": 15,
-    "level": 3
-}
-
-hero = create_hero("Assassin", hero_stats)
-print ("dangeon code")
-print ("hero maked")
-print ("name", hero["name"])
-print ("hp:", hero["hp"])
-print ("attack:", hero["attack"])
-print ("defense:", hero["defense"])
-print ("level:", hero["level"])
-
-print (" ")
-hero = create_hero("Knight", hero2_stats)
-print ("hero maked")
-print ("name", hero["name"])
-print ("hp:", hero["hp"])
-print ("attack:", hero["attack"])
-print ("defense:", hero["defense"])
-print ("level:", hero["level"])
+from character import Hero, Enemy
+ 
+hero = Hero("assasin", 80, 35)
+enemy = Enemy("MagicFrog", 60, 10)
+ 
+print("=== DUNGEON CODE ===")
+print("Починається бій!")
+ 
+print("\nНаш герой:")
+print(hero.name, "| HP:", hero.hp, "| Attack:", hero.attack)
+ 
+print("\nНаш ворог:")
+print(enemy.name, "| HP:", enemy.hp, "| Attack:", enemy.attack)
+ 
+while hero.is_alive() and enemy.is_alive():
+    print("\n--- Хід героя ---")
+    hero.attack_target(enemy)
+ 
+    if enemy.is_alive():
+        print("\n--- Хід ворога ---")
+        enemy.attack_target(hero)
+ 
+print("\n=== РЕЗУЛЬТАТ БОЮ ===")
+ 
+if hero.is_alive():
+    print("Перемога! Герой переміг!")
+else:
+    print("Поразка! Герой загинув!")
