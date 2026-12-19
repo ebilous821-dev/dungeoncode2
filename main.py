@@ -2,12 +2,13 @@ from character import Hero, Enemy
 from inventory import Inventory
 from items import Weapon, Potion
 
-hero = Hero("Arin", 100, 20)
-enemy = Enemy("Goblin", 60, 10)
+hero = Hero("Knight", 85, 35)
+enemy = Enemy("Magic Frog", 70, 15)
 
 hero.inventory = Inventory()
-hero.inventory.add_item(Weapon("Сталевий меч", 5))
-hero.inventory.add_item(Potion("Мале зілля", 30))
+hero.inventory.add_item(Weapon("Палиця", 15))
+hero.inventory.add_item(Potion("Зілля загоєння", 25))
+hero.inventory.add_item(item("Щит із дерева", 15))
 
 print("\n=== ГЕРОЙ ===")
 hero.show_role()
