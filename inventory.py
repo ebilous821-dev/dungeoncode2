@@ -3,16 +3,29 @@ class Inventory:
         self.items = []
     def add_item(self, item):
         self.items.append(item)
-        print(f"до інвентаря додано: {item.name}")
     def show_items(self):
         if not self.items:
-            print ("інвентар порожній")
+            print("Інвентар пророжній")
             return
-        for number, item in enumerate(self.items, start=1):
-            print (f"{number}.{item.name}")
-    def use_item(self, index, character):
-        if index < 0 or index >= len(self.items):
-            print("Предмету з таким номером немає")
-            return
-        item = self.items.pop(index)
-        item.use(character)
+        for number, item in enumerate(self.items, start = 1):
+            print(f"{number}. {self.name}")
+    def use_item(self, index, hero):
+        if 0 <= index < len(self.items):
+            item = self.items[index]
+            if hasattr(item, "use"):
+                item.use(hero)
+            else:
+                print("Цей предмет не можна вікористати")
+        else:
+            print("Предмет не знайдено")
+    def get_item_names(self):
+        return list(
+            map(lambda item: item .name , self.items)
+        )
+    def get_items_with_use(self):
+        return list(
+            filter(
+                lambda item: hasattr(item, "use")
+                self.items
+            )
+        )
